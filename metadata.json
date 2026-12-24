@@ -1,0 +1,6 @@
+{
+  "name": "Quiz Studio",
+  "description": "Interactive multi-subject practice quiz studio for Classes 1–12 with custom setup, live timers, instant explanations, and answer review. Created by Bishal Karmakar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

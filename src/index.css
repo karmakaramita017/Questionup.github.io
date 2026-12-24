@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-blue-deep: #0b2545;
+  --color-blue-mid: #133c74;
+  --color-blue-bright: #1d4ed8;
+  --color-blue-soft: #e0ecff;
+  --color-blue-border: #93c5fd;
+  --color-yellow-main: #facc15;
+  --color-yellow-dark: #eab308;
+  --color-yellow-pale: #fef9c3;
+  --color-ink: #0b2545;
+  --color-ink-muted: #475569;
+  --color-green-bg: #dcfce7;
+  --color-green-main: #15803d;
+  --color-green-border: #4ade80;
+  --color-red-bg: #fee2e2;
+  --color-red-main: #b91c1c;
+  --color-red-border: #f87171;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100vh;
+    color: #0b2545;
+    background:
+      radial-gradient(circle at 12% 10%, rgba(250, 204, 21, 0.22) 0%, transparent 32%),
+      radial-gradient(circle at 88% 88%, rgba(29, 78, 216, 0.35) 0%, transparent 36%),
+      linear-gradient(155deg, #071930 0%, #0b2545 50%, #133c74 100%);
+    background-attachment: fixed;
+    line-height: 1.45;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes timerPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-timer-pulse {
+  animation: timerPulse 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-timer-pulse {
+    animation: none;
+  }
+}
